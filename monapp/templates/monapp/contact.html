@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    {% extends 'monapp/base.html' %}
+
+{% block title %}Contact - MonProjet Django{% endblock %}
+
+{% block content %}
+<div class="contact-header">
+    <h1>{{ titre }}</h1>
+    <p class="subtitle">N'hésitez pas à nous contacter</p>
+</div>
+
+<div class="contact-wrapper">
+    <!-- Formulaire de contact -->
+    <section class="contact-form-section">
+        <h2>Envoyez-nous un message</h2>
+        <form class="contact-form" method="post" action="#">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="nom">Nom complet <span class="required">*</span></label>
+                <input type="text" id="nom" name="nom" required
+                       placeholder="Votre nom et prénom">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required
+                       placeholder="votre.email@exemple.com">
+            </div>
+
+            <div class="form-group">
+                <label for="telephone">Téléphone</label>
+                <input type="tel" id="telephone" name="telephone"
+                       placeholder="+221 78 587 68 97">
+            </div>
+
+            <div class="form-group">
+                <label for="sujet">Sujet <span class="required">*</span></label>
+                <select id="sujet" name="sujet" required>
+                    <option value="">-- Choisissez un sujet --</option>
+                    <option value="information">Demande d'information</option>
+                    <option value="support">Support technique</option>
+                    <option value="partenariat">Partenariat</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message <span class="required">*</span></label>
+                <textarea id="message" name="message" required
+                          placeholder="Écrivez votre message ici..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Envoyer le message
+            </button>
+        </form>
+    </section>
+
+    <!-- Informations de contact -->
+    <section class="contact-info-section">
+        <h2>Nos Coordonnées</h2>
+
+        <div class="contact-info-card">
+            <div class="info-item">
+                <div class="info-details">
+                    <h3>Email</h3>
+                    <p>{{ email }}</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-details">
+                    <h3>Téléphone</h3>
+                    <p>{{ telephone }}</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-details">
+                    <h3>Adresse</h3>
+                    <p>{{ adresse }}</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-details">
+                    <h3>Horaires</h3>
+                    <p>{{ horaires }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-links">
+            <h3>Suivez-nous</h3>
+            <div class="social-icons">
+                <a href="#" class="social-icon" title="Facebook"></a>
+                <a href="#" class="social-icon" title="Twitter"></a>
+                <a href="#" class="social-icon" title="LinkedIn"></a>
+                <a href="#" class="social-icon" title="Instagram"></a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="map-section">
+    <h2>Notre Localisation</h2>
+    <div class="map-placeholder">
+        <p> Carte interactive disponible prochainement</p>
+        <p class="map-address">{{ adresse }}</p>
+    </div>
+</section>
+{% endblock %}
+</body>
+</html>

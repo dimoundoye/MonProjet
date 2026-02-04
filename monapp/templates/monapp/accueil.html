@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+    {% extends 'monapp/base.html' %}
+
+{% block title %}Accueil - MonProjet Django{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>{{ message_bienvenue }}</h1>
+    <p class="lead">{{ description }}</p>
+</div>
+
+<section class="features">
+    <h2>Nos Fonctionnalités</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>Performance</h3>
+            <p>Application rapide et optimisée grâce à Django</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Design Moderne</h3>
+            <p>Interface utilisateur élégante et responsive</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Sécurisé</h3>
+            <p>Protection avancée des données et authentification</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Responsive</h3>
+            <p>Compatible avec tous les appareils et écrans</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <h2>Prêt à commencer ?</h2>
+    <p>Découvrez toutes les possibilités de notre application Django</p>
+    <div class="cta-buttons">
+        <a href="{% url 'monapp:a_propos' %}" class="btn btn-primary">En savoir plus</a>
+        <a href="{% url 'monapp:contact' %}" class="btn btn-secondary">Nous contacter</a>
+    </div>
+</section>
+{% endblock %}
+</body>
+</html>

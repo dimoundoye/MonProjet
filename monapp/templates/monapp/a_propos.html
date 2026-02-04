@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends 'monapp/base.html' %}
+{% load static %}
+
+{% block title %}À propos - MonProjet Django{% endblock %}
+
+{% block content %}
+<div class="about-header">
+    <h1>{{ titre }}</h1>
+    <p class="subtitle">Découvrez notre projet Django</p>
+</div>
+
+<section class="about-content">
+    <div class="about-text">
+        <h2>{{ nom_site }}</h2>
+        <p class="description">{{ description }}</p>
+
+        <h3>Nos Atouts</h3>
+        <ul class="info-list">
+            {% for info in informations %}
+            <li>
+                <span class="icon">✓</span>
+                {{ info }}
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="version-info">
+            <p><strong>Version:</strong> {{ version }}</p>
+            <p><strong>Framework:</strong> Django 5.x</p>
+            <p><strong>Langage:</strong> Python 3.x</p>
+        </div>
+    </div>
+
+    <div class="about-image-container">
+        <img src="{% static 'monapp/image/django-logo.jpg' %}"
+             alt="Logo Django"
+             class="about-image">
+        <p class="image-caption">Propulsé par Django</p>
+    </div>
+</section>
+
+<section class="team-section">
+    <h2>Notre Mission</h2>
+    <div class="mission-card">
+        <p>
+            Notre mission est de créer des applications web modernes, performantes et sécurisées
+            en utilisant les meilleures pratiques de développement avec Django. Nous nous engageons
+            à fournir des solutions innovantes qui répondent aux besoins de nos utilisateurs.
+        </p>
+    </div>
+</section>
+
+<section class="technologies">
+    <h2>Technologies Utilisées</h2>
+    <div class="tech-grid">
+        <div class="tech-item">
+            <h4>Python</h4>
+            <p>Langage de programmation</p>
+        </div>
+        <div class="tech-item">
+            <h4>Django</h4>
+            <p>Framework web</p>
+        </div>
+        <div class="tech-item">
+            <h4>HTML/CSS</h4>
+            <p>Interface utilisateur</p>
+        </div>
+        <div class="tech-item">
+            <h4>SQLite</h4>
+            <p>Base de données</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+</body>
+</html>

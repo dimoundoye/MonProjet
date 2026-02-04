@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MonProjet Django{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'monapp/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">MonProjet</h1>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'monapp:accueil' %}" class="nav-link">Accueil</a></li>
+                    <li><a href="{% url 'monapp:a_propos' %}" class="nav-link">À propos</a></li>
+                    <li><a href="{% url 'monapp:contact' %}" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            {% block content %}
+            <!-- Le contenu de chaque page sera inséré ici -->
+            {% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 MonProjet Django. Tous droits réservés.</p>
+            <p>Développé avec Django | TP Pratique</p>
+            <p>Email: contact@monprojet.com | Tél: +221 78 587 68 97</p>
+        </div>
+    </footer>
+</body>
+</html>
